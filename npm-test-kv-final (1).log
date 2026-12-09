@@ -1,0 +1,608 @@
+
+> archeana-kernel@1.1.1 test
+> node --test --test-concurrency=1 --test-timeout=120000 "tests/*.test.ts"
+
+TAP version 13
+# Subtest: T1/drift: SQL founder-only floor equals the Standing Rules founder_only_kinds
+ok 1 - T1/drift: SQL founder-only floor equals the Standing Rules founder_only_kinds
+  ---
+  duration_ms: 1.312791
+  type: 'test'
+  ...
+# Subtest: Invariant 1: AI can propose but can never commit
+ok 2 - Invariant 1: AI can propose but can never commit
+  ---
+  duration_ms: 3112.917295
+  type: 'test'
+  ...
+# Subtest: Invariant 3: authority does not self-escalate (operator cannot do founder-only acts, in code or in the data layer)
+ok 3 - Invariant 3: authority does not self-escalate (operator cannot do founder-only acts, in code or in the data layer)
+  ---
+  duration_ms: 784.659008
+  type: 'test'
+  ...
+# Subtest: Invariant 11: delegation only through explicit bounded rules
+ok 4 - Invariant 11: delegation only through explicit bounded rules
+  ---
+  duration_ms: 741.911905
+  type: 'test'
+  ...
+# Subtest: hold-safe: delegated acts are refused until the Founder adopts the exact rules hash
+ok 5 - hold-safe: delegated acts are refused until the Founder adopts the exact rules hash
+  ---
+  duration_ms: 660.78206
+  type: 'test'
+  ...
+# Subtest: Invariant 4/rules expiry: standing rules lapse to hold-safe, never to approval
+ok 6 - Invariant 4/rules expiry: standing rules lapse to hold-safe, never to approval
+  ---
+  duration_ms: 700.111551
+  type: 'test'
+  ...
+# Subtest: caps are race-free: concurrent delegated decisions cannot exceed cap_count_30d (data layer)
+ok 7 - caps are race-free: concurrent delegated decisions cannot exceed cap_count_30d (data layer)
+  ---
+  duration_ms: 1222.403998
+  type: 'test'
+  ...
+# Subtest: per-decision money cap and rationale requirement for rule changes
+ok 8 - per-decision money cap and rationale requirement for rule changes
+  ---
+  duration_ms: 996.533053
+  type: 'test'
+  ...
+# Subtest: decisions are immutable and every decision is attributable by a chained event
+ok 9 - decisions are immutable and every decision is attributable by a chained event
+  ---
+  duration_ms: 830.88613
+  type: 'test'
+  ...
+# Subtest: Invariant 10/15: cheap to stop, expensive to resume
+ok 10 - Invariant 10/15: cheap to stop, expensive to resume
+  ---
+  duration_ms: 781.221332
+  type: 'test'
+  ...
+# Subtest: exactly one migration exists and it is the declared canonical schema (hash pinned)
+ok 11 - exactly one migration exists and it is the declared canonical schema (hash pinned)
+  ---
+  duration_ms: 786.087412
+  type: 'test'
+  ...
+# Subtest: injection is idempotent and a draft has no authority: no activation exists until the Founder decides
+ok 12 - injection is idempotent and a draft has no authority: no activation exists until the Founder decides
+  ---
+  duration_ms: 994.326345
+  type: 'test'
+  ...
+# Subtest: Pack has exactly the 20 items of section 37 and carries no authority
+ok 13 - Pack has exactly the 20 items of section 37 and carries no authority
+  ---
+  duration_ms: 769.272631
+  type: 'test'
+  ...
+# Subtest: Invariants 2,3,9: validation is not approval; operators cannot activate; hard blockers cannot be accepted
+ok 14 - Invariants 2,3,9: validation is not approval; operators cannot activate; hard blockers cannot be accepted
+  ---
+  duration_ms: 1086.247836
+  type: 'test'
+  ...
+# Subtest: Stale pack: approval is refused if the pack moved after the Founder reviewed it
+ok 15 - Stale pack: approval is refused if the pack moved after the Founder reviewed it
+  ---
+  duration_ms: 777.559162
+  type: 'test'
+  ...
+# Subtest: FULL CHAIN: situation -> pathway -> offer -> authorised activation -> payment -> accept -> delivery -> outcome
+ok 16 - FULL CHAIN: situation -> pathway -> offer -> authorised activation -> payment -> accept -> delivery -> outcome
+  ---
+  duration_ms: 2273.758637
+  type: 'test'
+  ...
+# Subtest: Invariant 6/5: activated versions are immutable; a case cannot be accepted without a decision (data layer)
+ok 17 - Invariant 6/5: activated versions are immutable; a case cannot be accepted without a decision (data layer)
+  ---
+  duration_ms: 960.89255
+  type: 'test'
+  ...
+# Subtest: Regulated requests are never accepted into the catalogue; honest decline is allowed under its rule
+ok 18 - Regulated requests are never accepted into the catalogue; honest decline is allowed under its rule
+  ---
+  duration_ms: 1006.835368
+  type: 'test'
+  ...
+# Subtest: Invariant 10/15: suspend easily, expand only by authority; covered flag makes founder-dependent offers wait
+ok 19 - Invariant 10/15: suspend easily, expand only by authority; covered flag makes founder-dependent offers wait
+  ---
+  duration_ms: 1358.896512
+  type: 'test'
+  ...
+# Subtest: Refunds only through a refund decision within policy; beyond policy needs the Founder
+ok 20 - Refunds only through a refund decision within policy; beyond policy needs the Founder
+  ---
+  duration_ms: 1175.047175
+  type: 'test'
+  ...
+# Subtest: Pre-customer \#11: non-service use of case content needs a current consent, is recorded, and stops on withdrawal
+ok 21 - Pre-customer \#11: non-service use of case content needs a current consent, is recorded, and stops on withdrawal
+  ---
+  duration_ms: 974.939347
+  type: 'test'
+  ...
+# Subtest: Pre-customer \#11 (structural): case content is read from the vault only in the sanctioned modules
+ok 22 - Pre-customer \#11 (structural): case content is read from the vault only in the sanctioned modules
+  ---
+  duration_ms: 2.244331
+  type: 'test'
+  ...
+# Subtest: Day-0 \#1/\#10: genesis is required first, unique, and names environment, schema, hash version and governance hashes
+ok 23 - Day-0 \#1/\#10: genesis is required first, unique, and names environment, schema, hash version and governance hashes
+  ---
+  duration_ms: 1491.955334
+  type: 'test'
+  ...
+# Subtest: Day-0 \#7: environment is inherited from genesis and a foreign-environment row is refused by the database itself
+ok 24 - Day-0 \#7: environment is inherited from genesis and a foreign-environment row is refused by the database itself
+  ---
+  duration_ms: 767.190699
+  type: 'test'
+  ...
+# Subtest: Day-0 \#2/\#3: hash is versioned and covers the vault reference (changing pii_ref breaks the chain)
+ok 25 - Day-0 \#2/\#3: hash is versioned and covers the vault reference (changing pii_ref breaks the chain)
+  ---
+  duration_ms: 949.141244
+  type: 'test'
+  ...
+# Subtest: Day-0 \#4: a role word is not an identity; a person id is required for founder/operator events and decisions
+ok 26 - Day-0 \#4: a role word is not an identity; a person id is required for founder/operator events and decisions
+  ---
+  duration_ms: 874.856626
+  type: 'test'
+  ...
+# Subtest: Day-0 \#5: acquisition source is structured, explicit about unknowns, and tokens only
+ok 27 - Day-0 \#5: acquisition source is structured, explicit about unknowns, and tokens only
+  ---
+  duration_ms: 738.183624
+  type: 'test'
+  ...
+# Subtest: Day-0 \#6: immutable fields refuse personal data (email, phone) and oversized free text
+ok 28 - Day-0 \#6: immutable fields refuse personal data (email, phone) and oversized free text
+  ---
+  duration_ms: 668.740572
+  type: 'test'
+  ...
+# Subtest: Day-0 pii_hash is keyed (not a plain SHA-256) and still verifies the vault object
+ok 29 - Day-0 pii_hash is keyed (not a plain SHA-256) and still verifies the vault object
+  ---
+  duration_ms: 806.302494
+  type: 'test'
+  ...
+# Subtest: Day-0 \#8: the exact rules and vocabulary bytes behind each hash are archived and verifiable
+ok 30 - Day-0 \#8: the exact rules and vocabulary bytes behind each hash are archived and verifiable
+  ---
+  duration_ms: 778.787084
+  type: 'test'
+  ...
+# Subtest: Day-0 \#9: outcome contract - baseline before delivery, staged checkpoints, early answer keeps later ones, evidence capped by source
+ok 31 - Day-0 \#9: outcome contract - baseline before delivery, staged checkpoints, early answer keeps later ones, evidence capped by source
+  ---
+  duration_ms: 2257.874369
+  type: 'test'
+  ...
+# Subtest: Day-0 \#9: an explicit not_measured baseline is accepted, silence is not
+ok 32 - Day-0 \#9: an explicit not_measured baseline is accepted, silence is not
+  ---
+  duration_ms: 2081.007469
+  type: 'test'
+  ...
+# Subtest: Day-0 \#6: reach names are kept in the vault, not in the immutable event, and survive a round trip
+ok 33 - Day-0 \#6: reach names are kept in the vault, not in the immutable event, and survive a round trip
+  ---
+  duration_ms: 980.126019
+  type: 'test'
+  ...
+# Subtest: Pre-customer \#14: weekly effort counts every human actor, by person, and reports how much human work has no minutes
+ok 34 - Pre-customer \#14: weekly effort counts every human actor, by person, and reports how much human work has no minutes
+  ---
+  duration_ms: 1708.132158
+  type: 'test'
+  ...
+# Subtest: Pre-customer \#13: claims carry scope and version; evidence is hashed and graded; C/D alone cannot publish; per-claim streams
+ok 35 - Pre-customer \#13: claims carry scope and version; evidence is hashed and graded; C/D alone cannot publish; per-claim streams
+  ---
+  duration_ms: 2197.105684
+  type: 'test'
+  ...
+# Subtest: Pre-customer \#18: distress language flags the case, blocks delegated acceptance, and the scheduler never auto-replies
+ok 36 - Pre-customer \#18: distress language flags the case, blocks delegated acceptance, and the scheduler never auto-replies
+  ---
+  duration_ms: 889.882197
+  type: 'test'
+  ...
+# Subtest: Pre-customer: case.linked records a typed relation between cases
+ok 37 - Pre-customer: case.linked records a typed relation between cases
+  ---
+  duration_ms: 685.332934
+  type: 'test'
+  ...
+# Subtest: Pre-customer \#19: learning -> change -> measurement is linked; a change without expected effect/date is refused; citations must be real; overdue is listed
+ok 38 - Pre-customer \#19: learning -> change -> measurement is linked; a change without expected effect/date is refused; citations must be real; overdue is listed
+  ---
+  duration_ms: 1007.632449
+  type: 'test'
+  ...
+# Subtest: Pre-customer \#16: payment is bound to the case, version, activation and terms it was taken for; mismatches and unlinked money do not count
+ok 39 - Pre-customer \#16: payment is bound to the case, version, activation and terms it was taken for; mismatches and unlinked money do not count
+  ---
+  duration_ms: 1974.437287
+  type: 'test'
+  ...
+# Subtest: Adversarial review fixes: *_ref keys cannot smuggle personal data; actor ids are strict; accept must match the requested activation
+ok 40 - Adversarial review fixes: *_ref keys cannot smuggle personal data; actor ids are strict; accept must match the requested activation
+  ---
+  duration_ms: 1322.115357
+  type: 'test'
+  ...
+# Subtest: events chain per stream and verify
+ok 41 - events chain per stream and verify
+  ---
+  duration_ms: 1041.468771
+  type: 'test'
+  ...
+# Subtest: T7: concurrent writers on ONE stream never fork the chain (seq + unique + retry)
+ok 42 - T7: concurrent writers on ONE stream never fork the chain (seq + unique + retry)
+  ---
+  duration_ms: 3733.01904
+  type: 'test'
+  ...
+# Subtest: events are append-only at the storage layer
+ok 43 - events are append-only at the storage layer
+  ---
+  duration_ms: 573.616624
+  type: 'test'
+  ...
+# Subtest: data layer rejects a forked or gapped chain even if application code is wrong
+ok 44 - data layer rejects a forked or gapped chain even if application code is wrong
+  ---
+  duration_ms: 656.107812
+  type: 'test'
+  ...
+# Subtest: tampering is detected by chain verification (even with a privileged trigger bypass)
+ok 45 - tampering is detected by chain verification (even with a privileged trigger bypass)
+  ---
+  duration_ms: 758.585769
+  type: 'test'
+  ...
+# Subtest: commit is atomic: a failing statement leaves no events behind
+ok 46 - commit is atomic: a failing statement leaves no events behind
+  ---
+  duration_ms: 700.806695
+  type: 'test'
+  ...
+# Subtest: M1: genesis works on a database produced by the ACTUAL wrangler migration path (no schema_migrations table exists)
+ok 47 - M1: genesis works on a database produced by the ACTUAL wrangler migration path (no schema_migrations table exists)
+  ---
+  duration_ms: 10663.970973
+  type: 'test'
+  ...
+# Subtest: M1: genesis refuses an unmigrated database and a partially migrated one (no false success) and names what is missing
+ok 48 - M1: genesis refuses an unmigrated database and a partially migrated one (no false success) and names what is missing
+  ---
+  duration_ms: 1090.53815
+  type: 'test'
+  ...
+# Subtest: M1: the declared canonical object lists are exactly what 0001_core.sql creates (genesis checks the declaration)
+ok 49 - M1: the declared canonical object lists are exactly what 0001_core.sql creates (genesis checks the declaration)
+  ---
+  duration_ms: 0.446435
+  type: 'test'
+  ...
+# Subtest: M2: a Worker whose ENVIRONMENT differs from the database genesis environment refuses to operate, in BOTH directions
+ok 50 - M2: a Worker whose ENVIRONMENT differs from the database genesis environment refuses to operate, in BOTH directions
+  ---
+  duration_ms: 1990.442925
+  type: 'test'
+  ...
+# Subtest: M2: ungenesised database is refused by every route except genesis/status/whoami; genesis needs confirm_environment equal to the Worker environment
+ok 51 - M2: ungenesised database is refused by every route except genesis/status/whoami; genesis needs confirm_environment equal to the Worker environment
+  ---
+  duration_ms: 973.529258
+  type: 'test'
+  ...
+# Subtest: M3: operator-fabricated payment is only a CLAIM: it does not satisfy acceptance, and the operator cannot self-accept
+ok 52 - M3: operator-fabricated payment is only a CLAIM: it does not satisfy acceptance, and the operator cannot self-accept
+  ---
+  duration_ms: 1378.889717
+  type: 'test'
+  ...
+# Subtest: M3: a missing, blank or placeholder reference is refused for every actor
+ok 53 - M3: a missing, blank or placeholder reference is refused for every actor
+  ---
+  duration_ms: 1024.781437
+  type: 'test'
+  ...
+# Subtest: M3: Founder confirmation against the statement converts a claim into a trusted, attributable receipt; operator then accepts under the rule
+ok 54 - M3: Founder confirmation against the statement converts a claim into a trusted, attributable receipt; operator then accepts under the rule
+  ---
+  duration_ms: 1650.809862
+  type: 'test'
+  ...
+# Subtest: M3: a valid direct Founder receipt needs a statement reference; a received row without a Founder decision never counts (defence in depth)
+ok 55 - M3: a valid direct Founder receipt needs a statement reference; a received row without a Founder decision never counts (defence in depth)
+  ---
+  duration_ms: 2172.697389
+  type: 'test'
+  ...
+# Subtest: M3/V-10: the Founder can still accept an unpaid priced case (D3 retained), but only as an explicit, attributable waiver
+ok 56 - M3/V-10: the Founder can still accept an unpaid priced case (D3 retained), but only as an explicit, attributable waiver
+  ---
+  duration_ms: 2004.649778
+  type: 'test'
+  ...
+# Subtest: M3: the HTTP routes enforce the same: operator POST /api/payments is a claim, operator cannot hit /api/payments/confirm
+ok 57 - M3: the HTTP routes enforce the same: operator POST /api/payments is a claim, operator cannot hit /api/payments/confirm
+  ---
+  duration_ms: 1803.030447
+  type: 'test'
+  ...
+# Subtest: M4: grant -> use -> withdrawal -> blocked subsequent use -> erasure -> audit trail, all through the production routes
+ok 58 - M4: grant -> use -> withdrawal -> blocked subsequent use -> erasure -> audit trail, all through the production routes
+  ---
+  duration_ms: 2389.969156
+  type: 'test'
+  ...
+# Subtest: M4: erasure also reports (and, when asked, removes) backup copies that still hold the erased content
+ok 59 - M4: erasure also reports (and, when asked, removes) backup copies that still hold the erased content
+  ---
+  duration_ms: 5146.116417
+  type: 'test'
+  ...
+# Subtest: M4: Gate 1 is service-only in production: non-service purposes cannot be enabled, granted or used there
+ok 60 - M4: Gate 1 is service-only in production: non-service purposes cannot be enabled, granted or used there
+  ---
+  duration_ms: 940.485433
+  type: 'test'
+  ...
+# Subtest: M4: consent grant is refused for a purpose not enabled on the deployment; unknown party is refused
+ok 61 - M4: consent grant is refused for a purpose not enabled on the deployment; unknown party is refused
+  ---
+  duration_ms: 1782.06434
+  type: 'test'
+  ...
+# Subtest: M5: two distinct humans sharing ONE operator token are distinguishable: each action is attributed to the verified person, not the role
+ok 62 - M5: two distinct humans sharing ONE operator token are distinguishable: each action is attributed to the verified person, not the role
+  ---
+  duration_ms: 1613.631953
+  type: 'test'
+  ...
+# Subtest: M5: a role token alone is refused when Access is configured; wrong role, unmapped person, role/person mismatch are refused
+ok 63 - M5: a role token alone is refused when Access is configured; wrong role, unmapped person, role/person mismatch are refused
+  ---
+  duration_ms: 1061.452214
+  type: 'test'
+  ...
+# Subtest: M5: forged, expired, wrong-audience, wrong-issuer, unknown-key and alg-none Access assertions are refused
+ok 64 - M5: forged, expired, wrong-audience, wrong-issuer, unknown-key and alg-none Access assertions are refused
+  ---
+  duration_ms: 866.697432
+  type: 'test'
+  ...
+# Subtest: M5: PRODUCTION fails closed without Cloudflare Access; a malformed PERSON_MAP fails closed; rehearsal/test keep the fixed-id single-person mode
+ok 65 - M5: PRODUCTION fails closed without Cloudflare Access; a malformed PERSON_MAP fails closed; rehearsal/test keep the fixed-id single-person mode
+  ---
+  duration_ms: 1344.030031
+  type: 'test'
+  ...
+# Subtest: M5: identity is established BEFORE the database is touched: an unauthenticated caller to a wrong-environment Worker learns nothing
+ok 66 - M5: identity is established BEFORE the database is touched: an unauthenticated caller to a wrong-environment Worker learns nothing
+  ---
+  duration_ms: 789.819784
+  type: 'test'
+  ...
+# Subtest: M4/restore: a database where data was used under a grant that was LATER withdrawn restores and verifies (rehearsal-found defect)
+ok 67 - M4/restore: a database where data was used under a grant that was LATER withdrawn restores and verifies (rehearsal-found defect)
+  ---
+  duration_ms: 3469.191318
+  type: 'test'
+  ...
+# Subtest: M4/restore: the replay check flags a use that happened AFTER the withdrawal (a trigger-bypassing history cannot pass restore verification)
+ok 68 - M4/restore: the replay check flags a use that happened AFTER the withdrawal (a trigger-bypassing history cannot pass restore verification)
+  ---
+  duration_ms: 1513.292105
+  type: 'test'
+  ...
+# Subtest: V-12: package version, implementation constant, canonical declaration and schema hash are coherent; the schema is unchanged from the v1.1.0 baseline
+ok 69 - V-12: package version, implementation constant, canonical declaration and schema hash are coherent; the schema is unchanged from the v1.1.0 baseline
+  ---
+  duration_ms: 0.932772
+  type: 'test'
+  ...
+# Subtest: V-12: the genesis event records the exact implementation and the declared schema hash (evidence names exact versions)
+ok 70 - V-12: the genesis event records the exact implementation and the declared schema hash (evidence names exact versions)
+  ---
+  duration_ms: 928.833534
+  type: 'test'
+  ...
+# Subtest: RACE: two concurrent accepts of one case produce exactly one acceptance
+ok 71 - RACE: two concurrent accepts of one case produce exactly one acceptance
+  ---
+  duration_ms: 2164.029764
+  type: 'test'
+  ...
+# Subtest: RACE: concurrent accepts cannot exceed offering capacity
+ok 72 - RACE: concurrent accepts cannot exceed offering capacity
+  ---
+  duration_ms: 3135.968585
+  type: 'test'
+  ...
+# Subtest: Refunds cannot cumulatively exceed the original charge (code and data layer)
+ok 73 - Refunds cannot cumulatively exceed the original charge (code and data layer)
+  ---
+  duration_ms: 1087.706009
+  type: 'test'
+  ...
+# Subtest: Delegated acceptance needs a human review of the case (keyword filter alone is not enough)
+ok 74 - Delegated acceptance needs a human review of the case (keyword filter alone is not enough)
+  ---
+  duration_ms: 1615.96412
+  type: 'test'
+  ...
+# Subtest: T10 learning changes an Offering: a withdrawn version becomes unavailable, history stays attributable, operators cannot retire it
+ok 75 - T10 learning changes an Offering: a withdrawn version becomes unavailable, history stays attributable, operators cannot retire it
+  ---
+  duration_ms: 1549.504427
+  type: 'test'
+  ...
+# Subtest: KV: a write is confirmed only after it reads back with the written SHA-256 (settles after bounded stale reads)
+ok 76 - KV: a write is confirmed only after it reads back with the written SHA-256 (settles after bounded stale reads)
+  ---
+  duration_ms: 804.995035
+  type: 'test'
+  ...
+# Subtest: KV: a write that never settles is NOT reported as success (bounded attempts, then failure)
+ok 77 - KV: a write that never settles is NOT reported as success (bounded attempts, then failure)
+  ---
+  duration_ms: 691.124354
+  type: 'test'
+  ...
+# Subtest: KV: getVerified waits for the expected SHA-256 and fails (bounded) on a stale or wrong artifact
+ok 78 - KV: getVerified waits for the expected SHA-256 and fails (bounded) on a stale or wrong artifact
+  ---
+  duration_ms: 668.435317
+  type: 'test'
+  ...
+# Subtest: KV: get refuses an artifact that does not match its recorded SHA-256, or has no integrity record at all
+ok 79 - KV: get refuses an artifact that does not match its recorded SHA-256, or has no integrity record at all
+  ---
+  duration_ms: 678.862998
+  type: 'test'
+  ...
+# Subtest: KV: delete is confirmed only when the key reads absent; an unsettled delete throws (erasure is never declared on it)
+ok 80 - KV: delete is confirmed only when the key reads absent; an unsettled delete throws (erasure is never declared on it)
+  ---
+  duration_ms: 643.097111
+  type: 'test'
+  ...
+# Subtest: KV: oversize values and oversize keys are refused explicitly (the deferred-R2 trigger is visible, not silent)
+ok 81 - KV: oversize values and oversize keys are refused explicitly (the deferred-R2 trigger is visible, not silent)
+  ---
+  duration_ms: 679.234102
+  type: 'test'
+  ...
+# Subtest: KV: list paginates past 1000 keys and returns every key under the prefix only
+ok 82 - KV: list paginates past 1000 keys and returns every key under the prefix only
+  ---
+  duration_ms: 2285.853105
+  type: 'test'
+  ...
+# Subtest: KV: a lagging listing cannot hide personal data from erasure, nor let a new object overwrite an old one (D1 references are authoritative)
+ok 83 - KV: a lagging listing cannot hide personal data from erasure, nor let a new object overwrite an old one (D1 references are authoritative)
+  ---
+  duration_ms: 1556.732538
+  type: 'test'
+  ...
+# Subtest: KV: erasure that cannot be confirmed leaves NO erase decision, no party.erased event and an unanonymised party
+ok 84 - KV: erasure that cannot be confirmed leaves NO erase decision, no party.erased event and an unanonymised party
+  ---
+  duration_ms: 1418.785455
+  type: 'test'
+  ...
+# Subtest: M6/KV: export and restore succeed under eventually-consistent reads (write -> settle -> hash verify -> restore -> post-restore verify)
+ok 85 - M6/KV: export and restore succeed under eventually-consistent reads (write -> settle -> hash verify -> restore -> post-restore verify)
+  ---
+  duration_ms: 2618.427805
+  type: 'test'
+  ...
+# Subtest: M6/KV: an artifact that never settles fails the EXPORT (no manifest is trusted) 
+ok 86 - M6/KV: an artifact that never settles fails the EXPORT (no manifest is trusted) 
+  ---
+  duration_ms: 1181.025163
+  type: 'test'
+  ...
+# Subtest: M6/KV: restore declares failure, and leaves the target EMPTY, when a source artifact is unavailable or tampered
+ok 87 - M6/KV: restore declares failure, and leaves the target EMPTY, when a source artifact is unavailable or tampered
+  ---
+  duration_ms: 1768.404764
+  type: 'test'
+  ...
+# Subtest: M6/KV: restore is refused into a populated target: populated D1, populated vault namespace, populated artifacts namespace
+ok 88 - M6/KV: restore is refused into a populated target: populated D1, populated vault namespace, populated artifacts namespace
+  ---
+  duration_ms: 6264.115135
+  type: 'test'
+  ...
+# Subtest: M6/replay: chronological replay; legitimate use before withdrawal restores; the suspension is scoped to the event replay, wrapped in finally, recreated from the canonical migration, asserted, and enforcement is back
+ok 89 - M6/replay: chronological replay; legitimate use before withdrawal restores; the suspension is scoped to the event replay, wrapped in finally, recreated from the canonical migration, asserted, and enforcement is back
+  ---
+  duration_ms: 2893.839355
+  type: 'test'
+  ...
+# Subtest: M6/replay: if replay FAILS part-way, the finally block still recreates the canonical trigger on the target
+ok 90 - M6/replay: if replay FAILS part-way, the finally block still recreates the canonical trigger on the target
+  ---
+  duration_ms: 2644.140909
+  type: 'test'
+  ...
+# Subtest: M4/KV: the withdraw-erase procedure verifies against a settled listing and succeeds on a lagging store
+ok 91 - M4/KV: the withdraw-erase procedure verifies against a settled listing and succeeds on a lagging store
+  ---
+  duration_ms: 2025.261497
+  type: 'test'
+  ...
+# Subtest: T8 restore: export -> restore into an EMPTY database -> everything verifies (chains, heads, ledger, counts)
+ok 92 - T8 restore: export -> restore into an EMPTY database -> everything verifies (chains, heads, ledger, counts)
+  ---
+  duration_ms: 4287.088035
+  type: 'test'
+  ...
+# Subtest: restore detects a tampered export
+ok 93 - restore detects a tampered export
+  ---
+  duration_ms: 2656.114055
+  type: 'test'
+  ...
+# Subtest: T2 consent: withdrawal is a new row; erasure removes personal content and the chain stays intact
+ok 94 - T2 consent: withdrawal is a new row; erasure removes personal content and the chain stays intact
+  ---
+  duration_ms: 1839.343654
+  type: 'test'
+  ...
+# Subtest: Invariant 8: claims need evidence; contradiction auto-suspends from customer copy until the Founder decides again
+ok 95 - Invariant 8: claims need evidence; contradiction auto-suspends from customer copy until the Founder decides again
+  ---
+  duration_ms: 1579.102806
+  type: 'test'
+  ...
+# Subtest: Scheduler: lapsing reply promise gets an honest holding message (rule-bound), never a silent drop; hold-safe when rules unadopted
+ok 96 - Scheduler: lapsing reply promise gets an honest holding message (rule-bound), never a silent drop; hold-safe when rules unadopted
+  ---
+  duration_ms: 2172.022123
+  type: 'test'
+  ...
+# Subtest: Weekly review reports Founder minutes and delegation; learning records a decision but changes nothing
+ok 97 - Weekly review reports Founder minutes and delegation; learning records a decision but changes nothing
+  ---
+  duration_ms: 1823.515631
+  type: 'test'
+  ...
+# Subtest: Halt blocks acceptance and scheduling but not stopping; resume is the Founder
+ok 98 - Halt blocks acceptance and scheduling but not stopping; resume is the Founder
+  ---
+  duration_ms: 2087.679856
+  type: 'test'
+  ...
+# Subtest: Pre-customer \#17: erasure survives restore (old backup, erasure recorded after export), restore is recorded, old exports can be purged
+ok 99 - Pre-customer \#17: erasure survives restore (old backup, erasure recorded after export), restore is recorded, old exports can be purged
+  ---
+  duration_ms: 3403.028065
+  type: 'test'
+  ...
+1..99
+# tests 99
+# suites 0
+# pass 99
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 159101.639055

@@ -1,0 +1,42 @@
+# Restore Worker (Gate 1 / M6). Founder-only. Bound to an EMPTY target D1 and TWO NEW EMPTY KV namespaces.
+# It READS the live system's export from the *_SOURCE namespaces and never writes to them or to the live database.
+# Storage decision: Workers KV for Gate 1 (R2 deferred). D1 + event history remain canonical; KV only holds mutable content.
+name = "archeana-restore"
+main = "src/worker/restore.ts"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "archeana-restore-target"        # a NEW, EMPTY database, never the live one
+database_id = "REPLACE_WITH_RESTORE_TARGET_D1_ID"
+
+[[kv_namespaces]]
+binding = "VAULT"                                # NEW EMPTY namespace: receives restored personal content
+id = "REPLACE_WITH_NEW_EMPTY_VAULT_KV_ID"
+
+[[kv_namespaces]]
+binding = "ARTIFACTS"                            # NEW EMPTY namespace: receives restored artifacts
+id = "REPLACE_WITH_NEW_EMPTY_ARTIFACTS_KV_ID"
+
+[[kv_namespaces]]
+binding = "VAULT_SOURCE"                         # the LIVE vault namespace (read only in practice)
+id = "REPLACE_WITH_LIVE_VAULT_KV_ID"
+
+[[kv_namespaces]]
+binding = "ARTIFACTS_SOURCE"                     # the LIVE artifacts/export namespace (read only in practice)
+id = "REPLACE_WITH_LIVE_ARTIFACTS_KV_ID"
+
+# Secrets (wrangler secret put): PEPPER, LINK_SECRET, FOUNDER_TOKEN, OPERATOR_TOKEN   (same values as the live system)
+[vars]
+# ENVIRONMENT must be production for the real database and rehearsal for the rehearsal database; it must equal the genesis environment.
+ENVIRONMENT = "rehearsal"
+# Person ids (person:<handle>) bound to the two tokens. A role word is refused.
+FOUNDER_ID = "person:CHANGE-ME"
+OPERATOR_ID = "person:CHANGE-ME-TOO"
+# Gate 1 is service-only. Production REFUSES any other value. A rehearsal deployment may add 'research' ONLY to rehearse the withdrawal procedure.
+ENABLED_PURPOSES = "service"
+# Cloudflare Access identity (M5). REQUIRED when ENVIRONMENT = "production": the Worker then refuses to run on role tokens alone.
+# FOUNDER_ID / OPERATOR_ID above are ignored once Access is configured; the person id comes from PERSON_MAP via the verified Access email.
+ACCESS_TEAM_DOMAIN = ""      # e.g. yourteam.cloudflareaccess.com
+ACCESS_AUD = ""              # the Access application AUD tag for the operator route
+# PERSON_MAP (JSON, set as a secret): {"founder@example.com":{"person":"person:asha","role":"founder"},"ravi@example.com":{"person":"person:ravi","role":"operator"}}

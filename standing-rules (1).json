@@ -1,0 +1,70 @@
+{
+  "version": "1.1.0",
+  "status": "PROPOSED: no delegated act is permitted until the Founder adopts this exact document hash with a rules.adopt decision",
+  "review_at": "2027-03-06",
+  "continuity": {
+    "note": "Operator caps below are placeholders chosen to be small. The Founder sets the real numbers when adopting.",
+    "covered_flag_effect": "Activations whose delivery.requires_founder is true become unavailable (waitlist) while covered."
+  },
+  "founder_only_kinds": [
+    "activation.approve", "activation.review", "activation.close", "activation.terms_change",
+    "case.accept.custom", "claim.publish", "rules.adopt", "rules.change", "authority.change",
+    "regulated.accept", "system.resume", "learning.record", "version.withdraw", "refund.issue.beyond_policy"
+  ],
+  "r2_kinds": ["activation.approve", "claim.publish", "rules.adopt", "rules.change", "authority.change", "regulated.accept"],
+  "activation_why_now": [
+    "clear_recurring_customer_demand", "strategic_capability_gap", "validated_opportunity", "existing_customer_request",
+    "partner_demand", "research_evidence", "strong_economic_case", "capability_reuse", "strategic_experiment"
+  ],
+  "refund_policy": { "window_days": 14, "per_decision_paise": 1000000 },
+  "rules": [
+    {
+      "id": "R-ACCEPT-CATALOG", "actors": ["operator", "system"], "verb": "execute_under_rule", "kind": "case.accept", "reversibility": "R1",
+      "caps": { "count_30d": 30 },
+      "conditions": ["activation_open", "eligibility_open", "price_matches_terms", "payment_received_or_free", "capacity_ok", "human_reviewed_no_regulated_content", "not_safety_flagged"],
+      "description": "Accept a Case for an Open-class activation at catalogue terms, payment received (or free), within capacity, after a human has read the request and found nothing regulated."
+    },
+    {
+      "id": "R-HONEST-DECLINE", "actors": ["operator"], "verb": "execute_under_rule", "kind": "case.decline", "reversibility": "R1",
+      "caps": { "count_30d": 60 }, "conditions": ["out_of_scope_or_closed_class"],
+      "description": "Decline honestly and refer outward when a request is outside scope or in a Closed/regulated class."
+    },
+    {
+      "id": "R-PAUSE", "actors": ["operator", "system"], "verb": "pause", "kind": "activation.pause", "reversibility": "R1",
+      "caps": {}, "conditions": ["protective_trigger_recorded"],
+      "description": "Pause an activation on a recorded protective trigger (dependency, capacity, evidence under review, safety). Cheap to stop."
+    },
+    {
+      "id": "R-RESUME-SAME-TRIGGER", "actors": ["system"], "verb": "resume", "kind": "activation.resume", "reversibility": "R1",
+      "caps": {}, "conditions": ["paused_by_system", "same_trigger_cleared", "unchanged_since_pause"],
+      "description": "Resume only a system-paused activation, only after the same trigger cleared, only if nothing else changed."
+    },
+    {
+      "id": "R-REFUND-POLICY", "actors": ["operator"], "verb": "execute_under_rule", "kind": "refund.issue", "reversibility": "R1",
+      "caps": { "count_30d": 20, "paise_30d": 5000000, "per_decision_paise": 1000000 },
+      "conditions": ["within_refund_window", "original_charge_received"],
+      "description": "Refund per published policy within caps. Anything beyond is Founder-only."
+    },
+    {
+      "id": "R-HALT", "actors": ["operator"], "verb": "pause", "kind": "system.halt", "reversibility": "R1",
+      "caps": {}, "conditions": ["reason_recorded"],
+      "description": "Stop the system. Resuming is Founder-only (cheap to stop, expensive to expand)."
+    },
+    {
+      "id": "R-CLAIM-SUSPEND", "actors": ["operator"], "verb": "pause", "kind": "claim.suspend", "reversibility": "R1",
+      "caps": {}, "conditions": ["reason_recorded"],
+      "description": "Suspend a published claim from customer copy."
+    },
+    {
+      "id": "R-COVERED", "actors": ["operator"], "verb": "execute_under_rule", "kind": "continuity.set", "reversibility": "R1",
+      "caps": {}, "conditions": ["reason_recorded"],
+      "description": "Set or clear the covered flag when the Founder is unavailable."
+    }
+  ],
+  "event_rules": [
+    { "id": "R-HOLDING-REPLY", "actors": ["system"], "description": "Queue an honest holding message when a reply commitment is about to lapse." },
+    { "id": "R-FOLLOWUP-SEND", "actors": ["system"], "description": "Queue the outcome follow-up promised on every Case." },
+    { "id": "R-CLAIM-FLAG", "actors": ["system"], "description": "Flag a claim under review on contradictory evidence or a review date; suspends it from customer copy." },
+    { "id": "R-ASSURANCE", "actors": ["system"], "description": "Raise exceptions and run backup/export on schedule." }
+  ]
+}

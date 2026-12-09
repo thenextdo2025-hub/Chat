@@ -1,0 +1,10 @@
+{
+  "version": "r1",
+  "note": "Reason codes recorded beside free text so declines, refunds, pauses and holds can be aggregated and learned from. Changes are versioned.",
+  "codes": {
+    "decline": ["out_of_scope", "regulated", "no_matching_offering", "capacity", "safety_referral", "duplicate", "other"],
+    "refund": ["not_delivered", "quality", "duplicate_charge", "customer_request_in_window", "goodwill_beyond_policy", "other"],
+    "pause": ["dependency_unavailable", "quality_concern", "capacity", "claim_under_review", "founder_unavailable", "safety", "other"],
+    "close": ["superseded", "retired_low_value", "regulatory", "other"]
+  }
+}

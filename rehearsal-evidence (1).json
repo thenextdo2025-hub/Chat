@@ -1,0 +1,1483 @@
+{
+  "label": "REHEARSAL (evidence class S/L, local Miniflare): not real-infrastructure (I) and not real-person (R) evidence",
+  "evidence_class": "S+L",
+  "real_infrastructure": false,
+  "real_person": false,
+  "m4_erasure_report": {
+    "procedure": "party-withdrawal-erasure-v1",
+    "actor": {
+      "kind": "founder",
+      "id": "person:founder-rehearsal"
+    },
+    "authority": "Founder (D3); party.erase is R2",
+    "party_id": "pty_mxgdlaa250ccf451222f105a",
+    "started_at": "2026-12-09T17:01:54.216Z",
+    "purposes_withdrawn": [
+      {
+        "purpose": "service",
+        "consent_id": "con_mxgdlad48a57f6d52a2c4544"
+      }
+    ],
+    "affected_before": {
+      "party_id": "pty_mxgdlaa250ccf451222f105a",
+      "anonymised": false,
+      "cases": [
+        "sit_mxgdlaa8f4c5f23e0d7cd6d3"
+      ],
+      "vault_objects": [
+        "case/sit_mxgdlaa8f4c5f23e0d7cd6d3/0001.json",
+        "party/pty_mxgdlaa250ccf451222f105a.json"
+      ],
+      "current_consent": [
+        {
+          "purpose": "research",
+          "action": "withdraw",
+          "expires_at": null
+        },
+        {
+          "purpose": "service",
+          "action": "grant",
+          "expires_at": null
+        }
+      ],
+      "uses": {
+        "commercial_aggregate": {
+          "uses": 0,
+          "cases": []
+        },
+        "research": {
+          "uses": 1,
+          "cases": [
+            "sit_mxgdlaa8f4c5f23e0d7cd6d3"
+          ]
+        },
+        "publication": {
+          "uses": 0,
+          "cases": []
+        }
+      }
+    },
+    "erased": {
+      "requested": true,
+      "decision_id": "dec_mxgdladi495996913793ce4c",
+      "deleted_keys": [
+        "case/sit_mxgdlaa8f4c5f23e0d7cd6d3/0001.json",
+        "party/pty_mxgdlaa250ccf451222f105a.json"
+      ]
+    },
+    "exports": {
+      "refreshed": true,
+      "purged_prefixes": [],
+      "residual_export_prefixes": []
+    },
+    "events": [
+      {
+        "id": 43,
+        "kind": "consent.withdrawn"
+      },
+      {
+        "id": 44,
+        "kind": "decision.made"
+      },
+      {
+        "id": 45,
+        "kind": "party.erased"
+      }
+    ],
+    "verification": {
+      "ok": true,
+      "checks": [
+        {
+          "name": "consent for service is no longer a current grant",
+          "ok": true
+        },
+        {
+          "name": "no current grant remains for service",
+          "ok": true
+        },
+        {
+          "name": "no current grant remains for commercial_aggregate",
+          "ok": true
+        },
+        {
+          "name": "no current grant remains for research",
+          "ok": true
+        },
+        {
+          "name": "no current grant remains for publication",
+          "ok": true
+        },
+        {
+          "name": "subsequent commercial_aggregate use of case sit_mxgdlaa8f4c5f23e0d7cd6d3 is refused",
+          "ok": true
+        },
+        {
+          "name": "subsequent research use of case sit_mxgdlaa8f4c5f23e0d7cd6d3 is refused",
+          "ok": true
+        },
+        {
+          "name": "subsequent publication use of case sit_mxgdlaa8f4c5f23e0d7cd6d3 is refused",
+          "ok": true
+        },
+        {
+          "name": "vault object case/sit_mxgdlaa8f4c5f23e0d7cd6d3/0001.json is gone",
+          "ok": true
+        },
+        {
+          "name": "vault object party/pty_mxgdlaa250ccf451222f105a.json is gone",
+          "ok": true
+        },
+        {
+          "name": "no vault object remains for this party",
+          "ok": true,
+          "detail": "0 remain"
+        },
+        {
+          "name": "party row is anonymised (no vault ref, no email hash)",
+          "ok": true
+        },
+        {
+          "name": "party.erased event is in the immutable history",
+          "ok": true
+        },
+        {
+          "name": "a party.erase decision exists and is the Founder's",
+          "ok": true
+        },
+        {
+          "name": "no export in the vault bucket still holds the erased objects",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "name": "every hash chain still verifies",
+          "ok": true,
+          "detail": "8 streams"
+        }
+      ]
+    },
+    "finished_at": "2026-12-09T17:01:54.351Z"
+  },
+  "m4_data_map_before": {
+    "party_id": "pty_mxgdlaa250ccf451222f105a",
+    "anonymised": false,
+    "cases": [
+      "sit_mxgdlaa8f4c5f23e0d7cd6d3"
+    ],
+    "vault_objects": [
+      "case/sit_mxgdlaa8f4c5f23e0d7cd6d3/0001.json",
+      "party/pty_mxgdlaa250ccf451222f105a.json"
+    ],
+    "current_consent": [
+      {
+        "purpose": "service",
+        "action": "grant",
+        "expires_at": null
+      }
+    ],
+    "uses": {
+      "commercial_aggregate": {
+        "uses": 0,
+        "cases": []
+      },
+      "research": {
+        "uses": 0,
+        "cases": []
+      },
+      "publication": {
+        "uses": 0,
+        "cases": []
+      }
+    }
+  },
+  "environment": "rehearsal",
+  "genesis": {
+    "ok": true,
+    "genesis_event": "21e804478bdc9aeffb5e43402c90570d3b8f58d6788fe2e9ec7d402edfbb22e0",
+    "environment": "rehearsal"
+  },
+  "generated_at": "2026-12-09T17:01:57.486Z",
+  "chain_demonstrated": [
+    "situation",
+    "pathway(request)",
+    "offer",
+    "authorised activation",
+    "payment recorded",
+    "acceptance (decision)",
+    "delivery",
+    "independent outcome",
+    "learning",
+    "claim->founder-confirmed payment",
+    "withdrawal+erasure",
+    "environment mismatch refusal (both directions)",
+    "backup+restore"
+  ],
+  "case_id": "sit_mxgdla3qd87d62cf44d68990",
+  "offering_version": "575a95302b065a24f6964d5ff63eecf2480bcd25a62e2d96777f99f39079f244",
+  "fingerprint": "3ee0bebdb55d6552de057e75ac31ed886eb1cb526ce2d5c5b474dd7490712fb8",
+  "accept_decision": "dec_mxgdla75133691b22b810414",
+  "read_back": {
+    "heard": "It sounds like this is about: keeping follow-ups from slipping.",
+    "possible_next_steps": [
+      "REHEARSAL: Follow-up Review Session"
+    ],
+    "correction": "If we have misunderstood, just reply and tell us. Nothing is agreed until Archeana accepts it."
+  },
+  "customer_view": {
+    "case_id": "sit_mxgdla3qd87d62cf44d68990",
+    "stage": "closed",
+    "accepted": true,
+    "updates": [
+      {
+        "at": "2026-12-09T17:01:54.049Z",
+        "kind": "case.delivered"
+      }
+    ]
+  },
+  "offers_visible_after_activation": 1,
+  "weekly_founder_minutes": {
+    "total": 54,
+    "by_kind": {
+      "activation.approve": 9,
+      "case.delivered": 45
+    },
+    "decisions": 9,
+    "events": 45
+  },
+  "case_event_kinds": [
+    "case.received",
+    "commitment.reply_due",
+    "case.interpreted",
+    "case.requested",
+    "case.reviewed",
+    "payment.claimed",
+    "decision.made",
+    "payment.received",
+    "decision.made",
+    "case.accepted",
+    "commitment.outcome_followup",
+    "outcome.baseline_recorded",
+    "case.delivered",
+    "outcome.recorded",
+    "case.closed"
+  ],
+  "live_chains": {
+    "ok": true,
+    "streams": 8,
+    "failures": []
+  },
+  "restore": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "hash party",
+        "ok": true,
+        "detail": "2 rows"
+      },
+      {
+        "name": "hash decision",
+        "ok": true,
+        "detail": "8 rows"
+      },
+      {
+        "name": "hash consent",
+        "ok": true,
+        "detail": "5 rows"
+      },
+      {
+        "name": "hash situation_case",
+        "ok": true,
+        "detail": "2 rows"
+      },
+      {
+        "name": "hash offering",
+        "ok": true,
+        "detail": "4 rows"
+      },
+      {
+        "name": "hash payment_ledger",
+        "ok": true,
+        "detail": "2 rows"
+      },
+      {
+        "name": "hash event",
+        "ok": true,
+        "detail": "45 rows"
+      },
+      {
+        "name": "rows party",
+        "ok": true,
+        "detail": "2/2"
+      },
+      {
+        "name": "rows decision",
+        "ok": true,
+        "detail": "8/8"
+      },
+      {
+        "name": "rows consent",
+        "ok": true,
+        "detail": "5/5"
+      },
+      {
+        "name": "rows situation_case",
+        "ok": true,
+        "detail": "2/2"
+      },
+      {
+        "name": "rows offering",
+        "ok": true,
+        "detail": "4/4"
+      },
+      {
+        "name": "rows payment_ledger",
+        "ok": true,
+        "detail": "2/2"
+      },
+      {
+        "name": "rows event",
+        "ok": true,
+        "detail": "45/45"
+      },
+      {
+        "name": "event_consent_use trigger is back in place after replay",
+        "ok": true
+      },
+      {
+        "name": "every data.used event relied on a grant that was current when it was used",
+        "ok": true,
+        "detail": "replayed in time order"
+      },
+      {
+        "name": "every hash chain verifies",
+        "ok": true,
+        "detail": "8 streams"
+      },
+      {
+        "name": "chain heads equal the exported heads",
+        "ok": true
+      },
+      {
+        "name": "ledger sums match",
+        "ok": true
+      },
+      {
+        "name": "hash vault",
+        "ok": true
+      },
+      {
+        "name": "erased personal data was not resurrected by the restore",
+        "ok": true,
+        "detail": "2 erased objects suppressed"
+      }
+    ],
+    "restored_rows": {
+      "party": 2,
+      "decision": 8,
+      "consent": 5,
+      "situation_case": 2,
+      "offering": 4,
+      "payment_ledger": 2,
+      "event": 45
+    }
+  },
+  "restore_worker": {
+    "report": {
+      "ok": true,
+      "performed_by": "person:founder-rehearsal",
+      "prefix": "exports/2026-12-09T17-01-55-493Z",
+      "environment_bound": true,
+      "genesis": "rehearsal",
+      "chains": {
+        "ok": true,
+        "streams": 8,
+        "failures": []
+      },
+      "report": {
+        "ok": true,
+        "checks": [
+          {
+            "name": "hash party",
+            "ok": true,
+            "detail": "2 rows"
+          },
+          {
+            "name": "hash decision",
+            "ok": true,
+            "detail": "8 rows"
+          },
+          {
+            "name": "hash consent",
+            "ok": true,
+            "detail": "5 rows"
+          },
+          {
+            "name": "hash situation_case",
+            "ok": true,
+            "detail": "2 rows"
+          },
+          {
+            "name": "hash offering",
+            "ok": true,
+            "detail": "4 rows"
+          },
+          {
+            "name": "hash payment_ledger",
+            "ok": true,
+            "detail": "2 rows"
+          },
+          {
+            "name": "hash event",
+            "ok": true,
+            "detail": "45 rows"
+          },
+          {
+            "name": "rows party",
+            "ok": true,
+            "detail": "2/2"
+          },
+          {
+            "name": "rows decision",
+            "ok": true,
+            "detail": "8/8"
+          },
+          {
+            "name": "rows consent",
+            "ok": true,
+            "detail": "5/5"
+          },
+          {
+            "name": "rows situation_case",
+            "ok": true,
+            "detail": "2/2"
+          },
+          {
+            "name": "rows offering",
+            "ok": true,
+            "detail": "4/4"
+          },
+          {
+            "name": "rows payment_ledger",
+            "ok": true,
+            "detail": "2/2"
+          },
+          {
+            "name": "rows event",
+            "ok": true,
+            "detail": "45/45"
+          },
+          {
+            "name": "event_consent_use trigger is back in place after replay",
+            "ok": true
+          },
+          {
+            "name": "every data.used event relied on a grant that was current when it was used",
+            "ok": true,
+            "detail": "replayed in time order"
+          },
+          {
+            "name": "every hash chain verifies",
+            "ok": true,
+            "detail": "8 streams"
+          },
+          {
+            "name": "chain heads equal the exported heads",
+            "ok": true
+          },
+          {
+            "name": "ledger sums match",
+            "ok": true
+          },
+          {
+            "name": "hash vault",
+            "ok": true
+          },
+          {
+            "name": "erased personal data was not resurrected by the restore",
+            "ok": true,
+            "detail": "2 erased objects suppressed"
+          }
+        ],
+        "restored_rows": {
+          "party": 2,
+          "decision": 8,
+          "consent": 5,
+          "situation_case": 2,
+          "offering": 4,
+          "payment_ledger": 2,
+          "event": 45
+        }
+      }
+    },
+    "after": {
+      "target_is_empty": false,
+      "chains": {
+        "ok": true,
+        "streams": 8,
+        "failures": []
+      },
+      "restore_events": [
+        {
+          "id": 46,
+          "ts": "2026-12-09T17:01:57.443Z",
+          "payload_json": "{\"checks\":[{\"name\":\"hash party\",\"ok\":true},{\"name\":\"hash decision\",\"ok\":true},{\"name\":\"hash consent\",\"ok\":true},{\"name\":\"hash situation_case\",\"ok\":true},{\"name\":\"hash offering\",\"ok\":true},{\"name\":\"hash payment_ledger\",\"ok\":true},{\"name\":\"hash event\",\"ok\":true},{\"name\":\"rows party\",\"ok\":true},{\"name\":\"rows decision\",\"ok\":true},{\"name\":\"rows consent\",\"ok\":true},{\"name\":\"rows situation_case\",\"ok\":true},{\"name\":\"rows offering\",\"ok\":true},{\"name\":\"rows payment_ledger\",\"ok\":true},{\"name\":\"rows event\",\"ok\":true},{\"name\":\"event_consent_use trigger is back in place after replay\",\"ok\":true},{\"name\":\"every data.used event relied on a grant that was current when it was used\",\"ok\":true},{\"name\":\"every hash chain verifies\",\"ok\":true},{\"name\":\"chain heads equal the exported heads\",\"ok\":true},{\"name\":\"ledger sums match\",\"ok\":true},{\"name\":\"hash vault\",\"ok\":true},{\"name\":\"erased personal data was not resurrected by the restore\",\"ok\":true}],\"environment\":\"rehearsal\",\"export_prefix\":\"exports/2026-12-09T17-01-55-493Z\",\"ok\":true,\"performed_by\":\"person:founder-rehearsal\"}"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "step": "1. POST /api/genesis",
+      "actor": "operator",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "authority",
+        "message": "only the Founder creates the genesis event"
+      }
+    },
+    {
+      "step": "2. POST /api/genesis",
+      "actor": "founder",
+      "status": 409,
+      "ok": true,
+      "note": "expected 409 (refusal is the proof)",
+      "data": {
+        "error": "environment",
+        "message": "genesis requires confirm_environment: \"rehearsal\" (the environment this Worker is deployed as); the label becomes permanent"
+      }
+    },
+    {
+      "step": "3. POST /api/genesis",
+      "actor": "founder",
+      "status": 409,
+      "ok": true,
+      "note": "expected 409 (refusal is the proof)",
+      "data": {
+        "error": "environment",
+        "message": "genesis requires confirm_environment: \"rehearsal\" (the environment this Worker is deployed as); the label becomes permanent"
+      }
+    },
+    {
+      "step": "4. POST /api/genesis",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "ok": true,
+        "genesis_event": "21e804478bdc9aeffb5e43402c90570d3b8f58d6788fe2e9ec7d402edfbb22e0",
+        "environment": "rehearsal"
+      }
+    },
+    {
+      "step": "5. POST /api/genesis",
+      "actor": "founder",
+      "status": 409,
+      "ok": true,
+      "note": "expected 409 (refusal is the proof)",
+      "data": {
+        "error": "genesis",
+        "message": "this database already has a genesis event"
+      }
+    },
+    {
+      "step": "6. GET /api/status",
+      "actor": "operator",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "environment": "rehearsal",
+        "genesis_environment": "rehearsal",
+        "rules_hash": "ac187a507fe6d80d8ec9588aabf165b4287f63d04003895994e775f022fafa47",
+        "rules_adopted": false,
+        "rules_expired": false,
+        "halted": false,
+        "covered": false,
+        "chains": {
+          "ok": true,
+          "streams": 1,
+          "failures": []
+        },
+        "open_commitments": 0
+      }
+    },
+    {
+      "step": "7. POST /api/rules/adopt",
+      "actor": "operator",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "authority",
+        "message": "rules.adopt is founder-only"
+      }
+    },
+    {
+      "step": "8. POST /api/rules/adopt",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "keys": [
+          "id",
+          "ts",
+          "verb",
+          "kind",
+          "outcome",
+          "subject_type",
+          "subject_ref",
+          "actor_kind",
+          "actor_id",
+          "rule_id",
+          "rules_hash",
+          "reversibility",
+          "minutes",
+          "rationale",
+          "payload_json",
+          "case_id",
+          "offering_version",
+          "amount_paise",
+          "row_hash"
+        ]
+      }
+    },
+    {
+      "step": "9. POST /api/offerings/inject",
+      "actor": "operator",
+      "status": 201,
+      "ok": true,
+      "data": {
+        "offering_key": "rehearsal-follow-up-review",
+        "version_hash": "575a95302b065a24f6964d5ff63eecf2480bcd25a62e2d96777f99f39079f244",
+        "terms_id": "trm_7bd5d04487c84f9e",
+        "fingerprint": "3ee0bebdb55d6552de057e75ac31ed886eb1cb526ce2d5c5b474dd7490712fb8",
+        "build_need": {
+          "level": "configuration",
+          "reasons": [
+            "expressible with existing templates: no developer required"
+          ]
+        },
+        "created": true
+      }
+    },
+    {
+      "step": "10. POST /api/offerings/validate",
+      "actor": "operator",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "validated": true,
+        "blockers": [],
+        "overall": "gaps"
+      }
+    },
+    {
+      "step": "11. POST /api/offerings/pack",
+      "actor": "operator",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "keys": [
+          "pack_hash",
+          "pack"
+        ]
+      }
+    },
+    {
+      "step": "12. GET /api/offerings",
+      "actor": "public",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "offerings": []
+      }
+    },
+    {
+      "step": "13. POST /api/offerings/decide",
+      "actor": "operator",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "authority",
+        "message": "activation decisions are founder-only; no operator rule can approve or review an activation"
+      }
+    },
+    {
+      "step": "14. POST /api/offerings/decide",
+      "actor": "founder",
+      "status": 409,
+      "ok": true,
+      "note": "expected 409 (refusal is the proof)",
+      "data": {
+        "error": "stale_pack",
+        "message": "the pack changed after it was reviewed; review the current pack before deciding"
+      }
+    },
+    {
+      "step": "15. POST /api/offerings/decide",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "decision_id": "dec_mxgdla2w483c9810bf81304f",
+        "activated": true,
+        "fingerprint": "3ee0bebdb55d6552de057e75ac31ed886eb1cb526ce2d5c5b474dd7490712fb8"
+      }
+    },
+    {
+      "step": "16. GET /api/offerings",
+      "actor": "public",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "offerings": [
+          {
+            "fingerprint": "3ee0bebdb55d6552de057e75ac31ed886eb1cb526ce2d5c5b474dd7490712fb8",
+            "name": "REHEARSAL: Follow-up Review Session",
+            "summary": "REHEARSAL ONLY. A paid one-to-one session reviewing how a small business tracks and follows up enquiries, with written notes.",
+            "price_paise": 490000,
+            "available": true,
+            "unavailable_reason": null,
+            "claims": [],
+            "fields": [
+              {
+                "id": "situation",
+                "label": "Describe how enquiries are handled today",
+                "type": "text"
+              }
+            ],
+            "disclaimers": [
+              "Indicative only; not professional advice."
+            ],
+            "privacy_notice": "notice-v1"
+          }
+        ]
+      }
+    },
+    {
+      "step": "17. POST /api/situations",
+      "actor": "public",
+      "status": 201,
+      "ok": true,
+      "data": {
+        "case_id": "sit_mxgdla3qd87d62cf44d68990",
+        "token": "73911059991cd59c1d302b16302a2214c5e86d20148f0434fa632de3051396f5",
+        "regulated": false,
+        "read_back": {
+          "heard": "It sounds like this is about: keeping follow-ups from slipping.",
+          "possible_next_steps": [
+            "REHEARSAL: Follow-up Review Session"
+          ],
+          "correction": "If we have misunderstood, just reply and tell us. Nothing is agreed until Archeana accepts it."
+        },
+        "note": "Received. A person will reply within one working day."
+      }
+    },
+    {
+      "step": "18. POST /api/situations",
+      "actor": "public",
+      "status": 400,
+      "ok": true,
+      "note": "expected 400 (refusal is the proof)",
+      "data": {
+        "error": "consent",
+        "message": "consent to be contacted about this request (purpose: service) is required"
+      }
+    },
+    {
+      "step": "19. POST /api/situations/sit_mxgdla3qd87d62cf44d68990/request",
+      "actor": "public",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "ok": true,
+        "next": "Archeana has not accepted this yet. Payment (if any) and acceptance are separate steps."
+      }
+    },
+    {
+      "step": "20. POST /api/situations/sit_mxgdla3qd87d62cf44d68990/request",
+      "actor": "public",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "forbidden",
+        "message": "invalid or missing case link"
+      }
+    },
+    {
+      "step": "21. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/accept",
+      "actor": "operator",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "authority",
+        "message": "cannot accept under standing rule; conditions not met: payment_received_or_free, human_reviewed_no_regulated_content (needs the Founder)"
+      }
+    },
+    {
+      "step": "22. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/review",
+      "actor": "operator",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "ok": true
+      }
+    },
+    {
+      "step": "23. GET /api/cases/sit_mxgdla3qd87d62cf44d68990",
+      "actor": "operator",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "keys": [
+          "case",
+          "text",
+          "events"
+        ]
+      }
+    },
+    {
+      "step": "24. POST /api/payments",
+      "actor": "operator",
+      "status": 201,
+      "ok": true,
+      "data": {
+        "keys": [
+          "id",
+          "ts",
+          "entry_type",
+          "status",
+          "rail",
+          "pay_ref",
+          "amount_paise",
+          "currency",
+          "party_id",
+          "case_id",
+          "activation_id",
+          "offering_version",
+          "terms_id",
+          "refs_pay_ref",
+          "recorded_by",
+          "decision_id",
+          "note",
+          "trusted",
+          "recorded_as",
+          "note_to_caller"
+        ]
+      }
+    },
+    {
+      "step": "25. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/accept",
+      "actor": "operator",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "authority",
+        "message": "cannot accept under standing rule; conditions not met: payment_received_or_free (needs the Founder)"
+      }
+    },
+    {
+      "step": "26. POST /api/payments/confirm",
+      "actor": "operator",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "authority",
+        "message": "only the Founder confirms a payment against the statement (payment.confirm is founder-only)"
+      }
+    },
+    {
+      "step": "27. POST /api/payments",
+      "actor": "operator",
+      "status": 400,
+      "ok": true,
+      "note": "expected 400 (refusal is the proof)",
+      "data": {
+        "error": "payment",
+        "message": "pay_ref must be 6-64 characters without spaces: the rail's own reference"
+      }
+    },
+    {
+      "step": "28. POST /api/payments/confirm",
+      "actor": "founder",
+      "status": 409,
+      "ok": true,
+      "note": "expected 409 (refusal is the proof)",
+      "data": {
+        "error": "payment",
+        "message": "the claimed amount (490000) does not match the amount on the statement (1); not confirmed"
+      }
+    },
+    {
+      "step": "29. POST /api/payments/confirm",
+      "actor": "founder",
+      "status": 201,
+      "ok": true,
+      "data": {
+        "keys": [
+          "id",
+          "ts",
+          "entry_type",
+          "status",
+          "rail",
+          "pay_ref",
+          "amount_paise",
+          "currency",
+          "party_id",
+          "case_id",
+          "activation_id",
+          "offering_version",
+          "terms_id",
+          "refs_pay_ref",
+          "recorded_by",
+          "decision_id",
+          "note",
+          "trusted"
+        ]
+      }
+    },
+    {
+      "step": "30. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/accept",
+      "actor": "operator",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "decision_id": "dec_mxgdla75133691b22b810414"
+      }
+    },
+    {
+      "step": "31. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/deliver",
+      "actor": "founder",
+      "status": 409,
+      "ok": true,
+      "note": "expected 409 (refusal is the proof)",
+      "data": {
+        "error": "outcome",
+        "message": "record a baseline (or an explicit not_measured reason) before delivery begins"
+      }
+    },
+    {
+      "step": "32. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/baseline",
+      "actor": "operator",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "ok": true
+      }
+    },
+    {
+      "step": "33. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/deliver",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "ok": true
+      }
+    },
+    {
+      "step": "34. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/outcome",
+      "actor": "founder",
+      "status": 409,
+      "ok": true,
+      "note": "expected 409 (refusal is the proof)",
+      "data": {
+        "error": "independence",
+        "message": "the outcome must be measured by someone other than the deliverer (or reported by the party)"
+      }
+    },
+    {
+      "step": "35. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/outcome",
+      "actor": "operator",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "ok": true
+      }
+    },
+    {
+      "step": "36. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/close",
+      "actor": "operator",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "ok": true
+      }
+    },
+    {
+      "step": "37. GET /api/cases/sit_mxgdla3qd87d62cf44d68990?token=73911059991cd59c1d302b16302a2214c5e86d20148f0434fa632de3051396f5",
+      "actor": "public",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "case_id": "sit_mxgdla3qd87d62cf44d68990",
+        "stage": "closed",
+        "accepted": true,
+        "updates": [
+          {
+            "at": "2026-12-09T17:01:54.049Z",
+            "kind": "case.delivered"
+          }
+        ]
+      }
+    },
+    {
+      "step": "38. POST /api/system/halt",
+      "actor": "operator",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "keys": [
+          "id",
+          "ts",
+          "verb",
+          "kind",
+          "outcome",
+          "subject_type",
+          "subject_ref",
+          "actor_kind",
+          "actor_id",
+          "rule_id",
+          "rules_hash",
+          "reversibility",
+          "minutes",
+          "rationale",
+          "payload_json",
+          "case_id",
+          "offering_version",
+          "amount_paise",
+          "row_hash"
+        ]
+      }
+    },
+    {
+      "step": "39. POST /api/system/resume",
+      "actor": "operator",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "authority",
+        "message": "system.resume is founder-only"
+      }
+    },
+    {
+      "step": "40. POST /api/system/resume",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "id": "dec_mxgdla9075119f56a2cc5613",
+        "ts": "2026-12-09T17:01:54.084Z",
+        "verb": "resume",
+        "kind": "system.resume",
+        "outcome": "approved",
+        "subject_type": "system",
+        "subject_ref": "system",
+        "actor_kind": "founder",
+        "actor_id": "person:founder-rehearsal",
+        "rule_id": null,
+        "rules_hash": "ac187a507fe6d80d8ec9588aabf165b4287f63d04003895994e775f022fafa47",
+        "reversibility": "R1",
+        "minutes": null,
+        "rationale": "Rehearsal over; resuming the system.",
+        "payload_json": "{}",
+        "case_id": null,
+        "offering_version": null,
+        "amount_paise": null,
+        "row_hash": "14ebc92ffdb7c68b580f96e2a5a033ab944dd6bf532c22760528c28c45ef8dfa"
+      }
+    },
+    {
+      "step": "41. GET /api/weekly",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "keys": [
+          "period",
+          "founder_minutes",
+          "delegation",
+          "flow",
+          "effort",
+          "outcome_quality",
+          "money",
+          "overdue_commitments",
+          "chains",
+          "third_time",
+          "rules",
+          "learning_overdue"
+        ]
+      }
+    },
+    {
+      "step": "42. POST /api/learning",
+      "actor": "founder",
+      "status": 400,
+      "ok": true,
+      "note": "expected 400 (refusal is the proof)",
+      "data": {
+        "error": "learning",
+        "message": "a learning that proposes a change needs expected_effect and a measurement_date (YYYY-MM-DD)"
+      }
+    },
+    {
+      "step": "43. POST /api/learning",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "decision_id": "lrn_mxgdla9ke7f97bbb1f97fcd7"
+      }
+    },
+    {
+      "step": "44. POST /api/learning/lrn_mxgdla9ke7f97bbb1f97fcd7/measure",
+      "actor": "operator",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "ok": true
+      }
+    },
+    {
+      "step": "45. POST /api/learning",
+      "actor": "operator",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "authority",
+        "message": "learning.record is founder-only"
+      }
+    },
+    {
+      "step": "46. POST /api/situations",
+      "actor": "public",
+      "status": 201,
+      "ok": true,
+      "data": {
+        "case_id": "sit_mxgdlaa8f4c5f23e0d7cd6d3",
+        "token": "e1c3c3e3ef34888d77925bf74a060fdb5dce6515ceb1c393925574add58541c8",
+        "regulated": false,
+        "read_back": {
+          "heard": "We could not match this to a topic we know yet; a person will read it.",
+          "possible_next_steps": [
+            "REHEARSAL: Follow-up Review Session"
+          ],
+          "correction": "If we have misunderstood, just reply and tell us. Nothing is agreed until Archeana accepts it."
+        },
+        "note": "Received. A person will reply within one working day."
+      }
+    },
+    {
+      "step": "47. GET /api/cases/sit_mxgdlaa8f4c5f23e0d7cd6d3",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "keys": [
+          "case",
+          "text",
+          "events"
+        ]
+      }
+    },
+    {
+      "step": "48. GET /api/parties/pty_mxgdlaa250ccf451222f105a/data-map",
+      "actor": "operator",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "authority",
+        "message": "the data map is Founder-only"
+      }
+    },
+    {
+      "step": "49. GET /api/parties/pty_mxgdlaa250ccf451222f105a/data-map",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "party_id": "pty_mxgdlaa250ccf451222f105a",
+        "anonymised": false,
+        "cases": [
+          "sit_mxgdlaa8f4c5f23e0d7cd6d3"
+        ],
+        "vault_objects": [
+          "case/sit_mxgdlaa8f4c5f23e0d7cd6d3/0001.json",
+          "party/pty_mxgdlaa250ccf451222f105a.json"
+        ],
+        "current_consent": [
+          {
+            "purpose": "service",
+            "action": "grant",
+            "expires_at": null
+          }
+        ],
+        "uses": {
+          "commercial_aggregate": {
+            "uses": 0,
+            "cases": []
+          },
+          "research": {
+            "uses": 0,
+            "cases": []
+          },
+          "publication": {
+            "uses": 0,
+            "cases": []
+          }
+        }
+      }
+    },
+    {
+      "step": "50. POST /api/parties/pty_mxgdlaa250ccf451222f105a/consent",
+      "actor": "operator",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "authority",
+        "message": "consent is recorded by the Founder from the person's own instruction"
+      }
+    },
+    {
+      "step": "51. POST /api/parties/pty_mxgdlaa250ccf451222f105a/consent",
+      "actor": "founder",
+      "status": 201,
+      "ok": true,
+      "data": {
+        "consent_id": "con_mxgdlabnee7f4cf3bbcfc327"
+      }
+    },
+    {
+      "step": "52. POST /api/cases/sit_mxgdlaa8f4c5f23e0d7cd6d3/use",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "used": true,
+        "content_chars": 57
+      }
+    },
+    {
+      "step": "53. POST /api/parties/pty_mxgdlaa250ccf451222f105a/consent",
+      "actor": "founder",
+      "status": 201,
+      "ok": true,
+      "data": {
+        "consent_id": "con_mxgdlac85dc08432f8f9fa7e"
+      }
+    },
+    {
+      "step": "54. POST /api/cases/sit_mxgdlaa8f4c5f23e0d7cd6d3/use",
+      "actor": "founder",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "consent",
+        "message": "no current consent for purpose 'research'"
+      }
+    },
+    {
+      "step": "55. POST /api/parties/pty_mxgdlaa250ccf451222f105a/withdraw-erase",
+      "actor": "operator",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "authority",
+        "message": "withdrawal and erasure are run by the Founder (party.erase is R2)"
+      }
+    },
+    {
+      "step": "56. POST /api/parties/pty_mxgdlaa250ccf451222f105a/withdraw-erase",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "keys": [
+          "procedure",
+          "actor",
+          "authority",
+          "party_id",
+          "started_at",
+          "purposes_withdrawn",
+          "affected_before",
+          "erased",
+          "exports",
+          "events",
+          "verification",
+          "finished_at"
+        ]
+      }
+    },
+    {
+      "step": "57. POST /api/cases/sit_mxgdlaa8f4c5f23e0d7cd6d3/use",
+      "actor": "founder",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "consent",
+        "message": "no current consent for purpose 'research'"
+      }
+    },
+    {
+      "step": "58. GET /api/offerings on a Worker labelled production against the REHEARSAL database",
+      "actor": "public",
+      "status": 409,
+      "ok": true,
+      "note": "expected 409 (refusal is the proof)",
+      "data": {
+        "error": "environment",
+        "message": "cannot read the genesis environment: D1_ERROR: no such table: event: SQLITE_ERROR"
+      }
+    },
+    {
+      "step": "59. GET /api/offerings on a Worker labelled rehearsal against a PRODUCTION-genesis database",
+      "actor": "public",
+      "status": 409,
+      "ok": true,
+      "note": "expected 409 (refusal is the proof)",
+      "data": {
+        "error": "environment",
+        "message": "environment mismatch: this Worker is 'rehearsal' but the database was created as 'production'; refusing to operate"
+      }
+    },
+    {
+      "step": "60. POST /api/export",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "keys": [
+          "format",
+          "created_at",
+          "prefix",
+          "tables",
+          "vault",
+          "chain_heads",
+          "ledger"
+        ]
+      }
+    },
+    {
+      "step": "61. POST /api/export",
+      "actor": "operator",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "authority",
+        "message": "export includes personal data and is founder-only"
+      }
+    },
+    {
+      "step": "62. POST /api/restore",
+      "actor": "operator",
+      "status": 403,
+      "ok": true,
+      "note": "expected 403 (refusal is the proof)",
+      "data": {
+        "error": "authority",
+        "message": "restore is run by the Founder"
+      }
+    },
+    {
+      "step": "63. GET /api/erased-since?exported_at=2026-12-09T17%3A01%3A55.493Z",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "exported_at": "2026-12-09T17:01:55.493Z",
+        "erased_keys": []
+      }
+    },
+    {
+      "step": "64. GET /api/restore/status",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "target_is_empty": true
+      }
+    },
+    {
+      "step": "65. POST /api/restore",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "keys": [
+          "ok",
+          "performed_by",
+          "prefix",
+          "environment_bound",
+          "genesis",
+          "chains",
+          "report"
+        ]
+      }
+    },
+    {
+      "step": "66. POST /api/restore",
+      "actor": "founder",
+      "status": 409,
+      "ok": true,
+      "note": "expected 409 (refusal is the proof)",
+      "data": {}
+    },
+    {
+      "step": "67. GET /api/restore/status",
+      "actor": "founder",
+      "status": 200,
+      "ok": true,
+      "data": {
+        "keys": [
+          "target_is_empty",
+          "chains",
+          "restore_events"
+        ]
+      }
+    }
+  ],
+  "refusals_proved": [
+    "1. POST /api/genesis (operator) -> 403",
+    "2. POST /api/genesis (founder) -> 409",
+    "3. POST /api/genesis (founder) -> 409",
+    "5. POST /api/genesis (founder) -> 409",
+    "7. POST /api/rules/adopt (operator) -> 403",
+    "13. POST /api/offerings/decide (operator) -> 403",
+    "14. POST /api/offerings/decide (founder) -> 409",
+    "18. POST /api/situations (public) -> 400",
+    "20. POST /api/situations/sit_mxgdla3qd87d62cf44d68990/request (public) -> 403",
+    "21. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/accept (operator) -> 403",
+    "25. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/accept (operator) -> 403",
+    "26. POST /api/payments/confirm (operator) -> 403",
+    "27. POST /api/payments (operator) -> 400",
+    "28. POST /api/payments/confirm (founder) -> 409",
+    "31. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/deliver (founder) -> 409",
+    "34. POST /api/cases/sit_mxgdla3qd87d62cf44d68990/outcome (founder) -> 409",
+    "39. POST /api/system/resume (operator) -> 403",
+    "42. POST /api/learning (founder) -> 400",
+    "45. POST /api/learning (operator) -> 403",
+    "48. GET /api/parties/pty_mxgdlaa250ccf451222f105a/data-map (operator) -> 403",
+    "50. POST /api/parties/pty_mxgdlaa250ccf451222f105a/consent (operator) -> 403",
+    "54. POST /api/cases/sit_mxgdlaa8f4c5f23e0d7cd6d3/use (founder) -> 403",
+    "55. POST /api/parties/pty_mxgdlaa250ccf451222f105a/withdraw-erase (operator) -> 403",
+    "57. POST /api/cases/sit_mxgdlaa8f4c5f23e0d7cd6d3/use (founder) -> 403",
+    "58. GET /api/offerings on a Worker labelled production against the REHEARSAL database (public) -> 409",
+    "59. GET /api/offerings on a Worker labelled rehearsal against a PRODUCTION-genesis database (public) -> 409",
+    "61. POST /api/export (operator) -> 403",
+    "62. POST /api/restore (operator) -> 403",
+    "66. POST /api/restore (founder) -> 409"
+  ]
+}

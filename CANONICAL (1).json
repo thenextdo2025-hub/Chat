@@ -1,0 +1,76 @@
+{
+  "schema_version": "kernel-schema-1.1.0",
+  "implementation": "archeana-kernel-v1.1.1",
+  "baseline_implementation": "archeana-kernel-v1.1.0",
+  "implementation_note": "Gate 1 remediation. The schema file is byte-identical to the baseline: no schema change, no new migration, same SHA-256.",
+  "constitution": "Archeana Canonical Architecture Constitution, Frozen Architecture Reference v1.0",
+  "traceability_matrix": "Canonical Traceability Matrix v1.2",
+  "source_of_truth": "migrations/0001_core.sql",
+  "sha256": "9f6b279490cbbbe0cf02cc6f4d00239c9b893feae019cf7604d99ba4f0ecdb4b",
+  "tables": [
+    "party",
+    "event",
+    "decision",
+    "consent",
+    "situation_case",
+    "offering",
+    "payment_ledger"
+  ],
+  "views": [
+    "consent_current"
+  ],
+  "trigger_count": 24,
+  "triggers": [
+    "event_no_update",
+    "event_no_delete",
+    "event_chain_guard",
+    "event_genesis_guard",
+    "event_actor_person",
+    "event_consent_use",
+    "decision_no_update",
+    "decision_no_delete",
+    "decision_authority_floor",
+    "decision_actor_person",
+    "consent_no_update",
+    "consent_no_delete",
+    "sc_accept_guard_insert",
+    "sc_accept_guard_update",
+    "sc_attribution_immutable",
+    "sc_no_delete",
+    "offering_no_delete",
+    "offering_body_immutable",
+    "version_transition",
+    "activation_insert_guard",
+    "activation_transition",
+    "ledger_no_update",
+    "ledger_no_delete",
+    "ledger_refund_guard"
+  ],
+  "hash_version": 2,
+  "environment_values": [
+    "production",
+    "rehearsal",
+    "test"
+  ],
+  "envelope_mapping": {
+    "event_id": "event.id",
+    "stream_id": "event.stream",
+    "event_kind": "event.kind",
+    "actor_id": "event.actor_id (person:<handle> for founder/operator)",
+    "actor_kind": "event.actor_kind",
+    "occurred_at": "event.ts",
+    "recorded_at": "event.recorded_at",
+    "purpose": "event.purpose",
+    "payload": "event.payload_json",
+    "pii_ref": "event.pii_ref",
+    "pii_hash": "event.pii_hash (HMAC with pepper)",
+    "hash_version": "event.hv",
+    "previous_hash": "event.prev_hash",
+    "event_hash": "event.hash",
+    "environment": "event.environment",
+    "source": "payload.source on case.received"
+  },
+  "superseded": [
+    "main_0001_kernel.sql (attached alternative schema; never deployed; not carried in this repository)"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "version": "v2",
+  "note": "Controlled tag vocabulary. Interpretation is a PROPOSAL (rule-based, no model). safety_keywords only RESTRICT: a match flags the case for a human and blocks delegated acceptance. Changes are versioned.",
+  "regulated_tags": [
+    "regulated-request"
+  ],
+  "tags": {
+    "follow-up": {
+      "label": "keeping follow-ups from slipping",
+      "keywords": [
+        "follow up",
+        "follow-up",
+        "followup",
+        "chasing",
+        "forgot to reply",
+        "slipping through",
+        "lose track"
+      ]
+    },
+    "invoicing": {
+      "label": "invoicing and collections",
+      "keywords": [
+        "invoice",
+        "payment",
+        "receivable",
+        "collections",
+        "overdue"
+      ]
+    },
+    "ops-chaos": {
+      "label": "day-to-day operations that depend on you",
+      "keywords": [
+        "chaos",
+        "no process",
+        "in my head",
+        "bottleneck",
+        "everything depends on me",
+        "firefighting"
+      ]
+    },
+    "hiring": {
+      "label": "hiring and team capacity",
+      "keywords": [
+        "hire",
+        "hiring",
+        "recruit",
+        "team capacity"
+      ]
+    },
+    "pricing": {
+      "label": "pricing and positioning",
+      "keywords": [
+        "pricing",
+        "price",
+        "positioning",
+        "charge more"
+      ]
+    },
+    "research": {
+      "label": "research or evidence",
+      "keywords": [
+        "research",
+        "study",
+        "evidence",
+        "paper",
+        "dataset"
+      ]
+    },
+    "learning": {
+      "label": "learning or training",
+      "keywords": [
+        "learn",
+        "course",
+        "training",
+        "upskill"
+      ]
+    },
+    "partnership": {
+      "label": "partnering or referring",
+      "keywords": [
+        "partner",
+        "referral",
+        "collaborate",
+        "introduce"
+      ]
+    },
+    "regulated-request": {
+      "label": "something that needs a licensed professional",
+      "keywords": [
+        "legal advice",
+        "tax advice",
+        "medical",
+        "investment advice",
+        "lawsuit",
+        "sue "
+      ]
+    }
+  },
+  "safety_keywords": [
+    "hopeless",
+    "no point",
+    "can't go on",
+    "cannot go on",
+    "end it all",
+    "suicid",
+    "self-harm",
+    "hurt myself",
+    "panic attack",
+    "can't cope",
+    "cannot cope",
+    "breaking down"
+  ]
+}

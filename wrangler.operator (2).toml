@@ -1,0 +1,38 @@
+# Operator Worker. Protect the route with Cloudflare Access in addition to the bearer tokens.
+name = "archeana-operator"
+main = "src/worker/operator.ts"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["0 * * * *"]   # the ONE scheduled job, hourly
+
+[[d1_databases]]
+binding = "DB"
+database_name = "archeana"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "VAULT"          # personal/content vault (Workers KV; R2 deferred)
+id = "REPLACE_WITH_VAULT_KV_NAMESPACE_ID"
+
+[[kv_namespaces]]
+binding = "ARTIFACTS"      # export/restore artifacts (separate namespace)
+id = "REPLACE_WITH_ARTIFACTS_KV_NAMESPACE_ID"
+
+# Secrets (wrangler secret put): PEPPER, LINK_SECRET, FOUNDER_TOKEN, OPERATOR_TOKEN
+
+[vars]
+# ENVIRONMENT must be production for the real database and rehearsal for the rehearsal database; it must equal the genesis environment.
+ENVIRONMENT = "rehearsal"
+# Person ids (person:<handle>) bound to the two tokens. A role word is refused.
+FOUNDER_ID = "person:CHANGE-ME"
+OPERATOR_ID = "person:CHANGE-ME-TOO"
+# Gate 1 is service-only. Production REFUSES any other value. A rehearsal deployment may add 'research' ONLY to rehearse the withdrawal procedure.
+ENABLED_PURPOSES = "service"
+# Cloudflare Access identity (M5). REQUIRED when ENVIRONMENT = "production": the Worker then refuses to run on role tokens alone.
+# FOUNDER_ID / OPERATOR_ID above are ignored once Access is configured; the person id comes from PERSON_MAP via the verified Access email.
+ACCESS_TEAM_DOMAIN = ""      # e.g. yourteam.cloudflareaccess.com
+ACCESS_AUD = ""              # the Access application AUD tag for the operator route
+# PERSON_MAP (JSON, set as a secret): {"founder@example.com":{"person":"person:asha","role":"founder"},"ravi@example.com":{"person":"person:ravi","role":"operator"}}
+# Production = a SEPARATE deployment: its own Worker name, its own D1 and KV namespaces, ENVIRONMENT = "production". Never reuse the rehearsal database.

@@ -1,0 +1,46 @@
+{
+  "manifest_version": 1,
+  "substance": {
+    "offering_key": "rehearsal-follow-up-check",
+    "name": "REHEARSAL: Follow-up Discipline Check",
+    "type": "scored_diagnostic",
+    "class": "open",
+    "summary": "REHEARSAL ONLY. A four-question self-check on how reliably a small business follows up with enquiries, with an indicative band.",
+    "audience": "Owners of small service businesses",
+    "provenance": { "author": "REHEARSAL fixture (Team 2)", "source": "invented for rehearsal; replace with Founder-supplied substance before any real use", "received_at": "2026-12-06", "note": "Not real substance." },
+    "claims": [{ "id": "C1", "text": "Gives an indicative view of follow-up habits, not a validated measure.", "evidence_ids": ["E1"] }],
+    "evidence": [{ "id": "E1", "kind": "internal", "ref": "rehearsal fixture; states its own limits", "supports": ["C1"] }],
+    "interface": { "kind": "form", "fields": [
+      { "id": "q1", "label": "How quickly do you reply to a new enquiry?", "type": "choice", "options": [{ "value": "same_day", "label": "Same day" }, { "value": "few_days", "label": "Within a few days" }, { "value": "week", "label": "Within a week" }, { "value": "unsure", "label": "Not sure" }] },
+      { "id": "q2", "label": "Do you follow up after a quote?", "type": "choice", "options": [{ "value": "always", "label": "Always" }, { "value": "often", "label": "Often" }, { "value": "sometimes", "label": "Sometimes" }, { "value": "never", "label": "Never" }] },
+      { "id": "q3", "label": "Where do enquiries get tracked?", "type": "choice", "options": [{ "value": "system", "label": "A system" }, { "value": "sheet", "label": "A spreadsheet" }, { "value": "memory", "label": "Memory/inbox" }, { "value": "none", "label": "Nowhere" }] },
+      { "id": "q4", "label": "How often do leads go cold unnoticed?", "type": "choice", "options": [{ "value": "rarely", "label": "Rarely" }, { "value": "monthly", "label": "Monthly" }, { "value": "weekly", "label": "Weekly" }, { "value": "constantly", "label": "Constantly" }] }
+    ] },
+    "scoring": {
+      "method": "weighted_sum", "construct_status": "unvalidated",
+      "questions": [
+        { "id": "q1", "weight": 1, "answers": { "same_day": 3, "few_days": 2, "week": 1, "unsure": 0 } },
+        { "id": "q2", "weight": 1, "answers": { "always": 3, "often": 2, "sometimes": 1, "never": 0 } },
+        { "id": "q3", "weight": 1, "answers": { "system": 3, "sheet": 2, "memory": 1, "none": 0 } },
+        { "id": "q4", "weight": 1, "answers": { "rarely": 3, "monthly": 2, "weekly": 1, "constantly": 0 } }
+      ],
+      "bands": [
+        { "min": 0, "max": 4, "label": "Leaking", "message": "Enquiries are likely slipping through. Start with one tracked list." },
+        { "min": 5, "max": 8, "label": "Patchy", "message": "Some discipline exists but depends on memory." },
+        { "min": 9, "max": 12, "label": "Reliable", "message": "Follow-up looks dependable. Protect it as you grow." }
+      ],
+      "gold_set": [
+        { "name": "all best", "answers": { "q1": "same_day", "q2": "always", "q3": "system", "q4": "rarely" }, "expect_band": "Reliable" },
+        { "name": "middling", "answers": { "q1": "few_days", "q2": "sometimes", "q3": "sheet", "q4": "monthly" }, "expect_band": "Patchy" },
+        { "name": "all worst", "answers": { "q1": "unsure", "q2": "never", "q3": "none", "q4": "constantly" }, "expect_band": "Leaking" }
+      ]
+    },
+    "delivery": { "requires_founder": false, "deliverer": "system", "sla_hours": 1, "steps": ["score answers", "return band and message"], "runbook_ref": "REHEARSAL: none" },
+    "outcome": { "definition": "Person reports whether they changed a follow-up habit within 14 days", "measure": "party self-report", "measured_by": "operator", "follow_up_days": 14 },
+    "legal": { "regulated": false, "privacy_notice_version": "notice-v1", "disclaimers": ["Indicative only; not professional advice."] },
+    "dependencies": [],
+    "risks": ["Unvalidated construct may be over-read as authoritative."]
+  },
+  "terms": { "price_paise": 0, "currency": "INR", "capacity": 200, "refund_window_days": 14, "channel": "direct", "payment_rails": ["manual"] },
+  "reach": { "channels": [{ "name": "direct", "route": "Founder shares the link personally", "audience_estimate": 20 }], "first_people": ["REHEARSAL: named by Founder"] }
+}
