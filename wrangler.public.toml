@@ -1,0 +1,24 @@
+# Public Doors Worker. Create real resources, then replace the ids, BEFORE deploying.
+name = "archeana-public"
+main = "src/worker/public.ts"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "archeana"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "VAULT"          # personal/content vault (Workers KV; R2 deferred)
+id = "REPLACE_WITH_VAULT_KV_NAMESPACE_ID"
+
+[[kv_namespaces]]
+binding = "ARTIFACTS"      # export/restore artifacts (separate namespace)
+id = "REPLACE_WITH_ARTIFACTS_KV_NAMESPACE_ID"
+
+# Secrets (wrangler secret put): PEPPER, LINK_SECRET
+
+[vars]
+ENVIRONMENT = "rehearsal"
+# Production = a SEPARATE deployment with ENVIRONMENT = "production" and its own D1/KV. The Worker refuses a database whose genesis environment differs.
